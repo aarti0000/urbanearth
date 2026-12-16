@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Star } from "lucide-react";
+import { productHref } from "@/lib/shop-slugs";
 
 type Product = {
   id: number;
@@ -17,7 +18,7 @@ type ProductCardProps = { product: Product };
 export default function ProductCard2({ product }: ProductCardProps) {
   return (
     <article className="group min-w-0 overflow-hidden rounded-lg border border-[#e5e5e5] bg-white transition-all duration-300 hover:-translate-y-0.5 hover:border-[#000000] hover:shadow-[0_12px_28px_rgba(0,0,0,0.10)]">
-      <Link href={`/product/${product.id}`} className="block">
+      <Link href={productHref(product)} className="block">
         <div className="relative aspect-[4/4.6] w-full overflow-hidden bg-[#f7f7f7]">
           <Image
             src={product.image}
@@ -38,7 +39,7 @@ export default function ProductCard2({ product }: ProductCardProps) {
             <span>rating</span>
           </div>
 
-          <h2 className="line-clamp-1 text-sm font-semibold tracking-[-0.015em] text-[#202020] transition-colors duration-300 group-hover:text-[#000000] sm:text-[0.9375rem]">
+          <h2 className="line-clamp-1 text-[0.9375rem] font-bold tracking-[-0.015em] text-[#202020] transition-colors duration-300 group-hover:text-[#000000] sm:text-base">
             {product.name}
           </h2>
 

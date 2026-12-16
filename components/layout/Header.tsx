@@ -22,27 +22,26 @@ import { useEffect, useState } from "react";
 import { useCart } from "@/components/cart/CartContext";
 import AccountMenu from "@/components/auth/AccountMenu";
 import products from "@/data/products.json";
+import {
+  categoryHref,
+  mattressCollections,
+  productHref,
+} from "@/lib/shop-slugs";
 
-const mattressCollections = [
-  "Orthopaedic",
-  "Luxury",
-  "Organic",
-  "Hospitality",
-];
 const navigation = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about" },
-  { label: "Shop", href: "/products" },
-  { label: "Mattresses", href: "/products?category=Mattresses" },
-  { label: "Flooring", href: "/products?category=Laminate%20Flooring" },
-  { label: "Carpets & Rugs", href: "/products?category=Carpets%20%26%20Rugs" },
-  { label: "Furniture", href: "/products?category=Furniture" },
+  { label: "Shop", href: "/product" },
+  { label: "Mattresses", href: categoryHref("Mattresses") },
+  { label: "Flooring", href: categoryHref("Laminate Flooring") },
+  { label: "Carpets & Rugs", href: categoryHref("Carpets & Rugs") },
+  { label: "Furniture", href: categoryHref("Furniture") },
 ];
 function MattressCollections({ close }: { close: () => void }) {
   return <>
     <div className={styles.menuHeading}><span aria-hidden="true" /><h2>Mattresses</h2><p>Considered comfort for deeper rest.<br />Discover your perfect mattress.</p></div>
-    <div className={styles.collectionGrid}>{mattressCollections.map((name) => <Link key={name} href={`/products?category=Mattresses&collection=${encodeURIComponent(name)}`} onClick={close}>{name}</Link>)}</div>
-    <Link className={styles.menuFooter} href="/products?category=Mattresses" onClick={close}>Shop all mattresses <span aria-hidden="true">→</span></Link>
+    <div className={styles.collectionGrid}>{mattressCollections.map((name) => <Link key={name} href={categoryHref("Mattresses")} onClick={close}>{name}</Link>)}</div>
+    <Link className={styles.menuFooter} href={categoryHref("Mattresses")} onClick={close}>Shop all mattresses <span aria-hidden="true">→</span></Link>
   </>;
 }
 
@@ -50,15 +49,15 @@ function FlooringCollections({ close }: { close: () => void }) {
   const options = [
     {
       name: "Everclick Laminate",
-      href: "/products?category=Laminate%20Flooring",
+      href: categoryHref("Laminate Flooring"),
     },
     {
       name: "Urban AquaSafe",
-      href: "/products?category=Laminate%20Flooring",
+      href: categoryHref("Laminate Flooring"),
     },
     {
       name: "Urban SPC",
-      href: "/products?category=SPC%20Flooring",
+      href: categoryHref("SPC Flooring"),
     },
   ];
 
@@ -84,7 +83,7 @@ function FlooringCollections({ close }: { close: () => void }) {
 
       {/* Highlighted Artificial Grass item */}
       <Link
-        href="/products?category=Artificial%20Grass"
+        href={categoryHref("Artificial Grass")}
         onClick={close}
         className="group mx-[10px] my-2 flex items-center gap-3
           border border-[#dce3d6] border-l-[3px] border-l-[#55734f]
@@ -116,7 +115,7 @@ function FlooringCollections({ close }: { close: () => void }) {
 
       <Link
         className={styles.menuFooter}
-        href="/products"
+        href="/product"
         onClick={close}
       >
         Shop all products <span aria-hidden="true">→</span>
@@ -274,21 +273,15 @@ export default function Header() {
                 xl:w-[250px]
               "
             >
-              <Image
-                src="/images/logo.png"
-                alt="Urban Earth"
-                fill
-                priority
-                sizes="
-                  (max-width: 359px) 110px,
-                  (max-width: 639px) 165px,
-                  (max-width: 767px) 190px,
-                  (max-width: 1023px) 190px,
-                  (max-width: 1279px) 220px,
-                  250px
-                "
-                className="object-contain object-left"
-              />
+             
+<Image
+  src="/images/logo.png"
+  alt="Urban Earth"
+  fill
+  sizes="(max-width: 639px) 165px, (max-width: 1023px) 190px, (max-width: 1279px) 220px, 250px"
+  className="object-contain object-left"
+/>
+
             </div>
           </Link>
 
@@ -628,7 +621,7 @@ export default function Header() {
                       {filteredProducts.map((product) => (
                         <Link
                           key={product.id}
-                          href={`/product/${product.id}`}
+                          href={productHref(product)}
                           onClick={closePanels}
                           className="
                             flex
@@ -700,9 +693,7 @@ export default function Header() {
                     </div>
 
                     <Link
-                      href={`/products?search=${encodeURIComponent(
-                        searchQuery
-                      )}`}
+                      href="/product"
                       onClick={closePanels}
                       className="
                         mt-4
@@ -727,7 +718,7 @@ export default function Header() {
                         sm:text-sm
                       "
                     >
-                      View all search results
+                      Browse all products
                     </Link>
                   </>
                 ) : (

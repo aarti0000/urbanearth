@@ -21,8 +21,8 @@ export default function Hero() {
           <h1 className="max-w-[600px] text-[2.625rem] font-bold uppercase leading-[1.04] tracking-[-0.035em] drop-shadow-sm sm:text-[3.375rem] lg:text-[4rem]">Luxury flooring<br />for modern living</h1>
           <p className="mt-5 max-w-[440px] text-[0.9375rem] leading-7 text-white/90 sm:text-[1.0625rem]">Premium quality flooring solutions that bring beauty, comfort and value to your space.</p>
           <div className="mt-7 flex flex-wrap gap-4">
-            <Link href="/products" className="inline-flex min-h-12 items-center justify-center gap-8 rounded-[3px] border border-[#9e8b27] bg-[#4f542b]/90 px-7 text-xs font-bold uppercase tracking-wide transition hover:bg-[#656b35]">Shop now <ArrowRight size={17} strokeWidth={1.8} /></Link>
-            <Link href="/products" className="inline-flex min-h-12 items-center justify-center rounded-[3px] border border-white/75 bg-black/10 px-7 text-xs font-bold uppercase tracking-wide backdrop-blur-[1px] transition hover:bg-white hover:text-[#33271b]">Explore collection</Link>
+            <Link href="/product" className="inline-flex min-h-12 items-center justify-center gap-8 rounded-[3px] border border-[#9e8b27] bg-[#4f542b]/90 px-7 text-xs font-bold uppercase tracking-wide transition hover:bg-[#656b35]">Shop now <ArrowRight size={17} strokeWidth={1.8} /></Link>
+            <Link href="/product" className="inline-flex min-h-12 items-center justify-center rounded-[3px] border border-white/75 bg-black/10 px-7 text-xs font-bold uppercase tracking-wide backdrop-blur-[1px] transition hover:bg-white hover:text-[#33271b]">Explore collection</Link>
           </div>
         </div>
 

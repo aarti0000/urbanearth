@@ -4,9 +4,10 @@ import { ArrowRight, BedDouble, Diamond, DoorOpen, Grid2X2, Layers3, Leaf, House
 import UpdatesSignup from "./UpdatesSignup";
 import MattressCarousel from "./MattressCarousel";
 import FlooringCarousel from "./FlooringCarousel";
+import { categoryHref } from "@/lib/shop-slugs";
 import styles from "./HomeCollections.module.css";
 
-const href = (category: string) => `/products?category=${encodeURIComponent(category)}`;
+const href = categoryHref;
 const categories = [
   { name: "Mattresses", icon: BedDouble },
   { name: "Laminate Flooring", icon: Rows3 },

@@ -76,7 +76,7 @@ export default function CheckoutContent() {
           </p>
 
           <Link
-            href="/products"
+            href="/product"
             className="mt-7 inline-flex items-center justify-center rounded-md bg-[#000000] px-7 py-3 text-sm font-semibold text-white transition hover:bg-[#000000]"
           >
             Continue Shopping

@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import CustomerReviews from "@/components/home/CustomerReviews";
+import { categoryHref } from "@/lib/shop-slugs";
 
 export default function HomeStorySections() {
   return (
@@ -27,7 +28,7 @@ export default function HomeStorySections() {
                 <p className="mt-4">Designed for the way modern homes are lived in, laminate offers dependable durability while remaining simple to clean and maintain. It is a considered choice for anyone who wants lasting style, everyday comfort and premium quality at a practical value.</p>
               </div>
 
-              <Link href="/products?category=Laminate%20Flooring" className="mt-6 inline-flex w-fit items-center gap-2 rounded bg-[#063f82] px-5 py-3 text-[0.625rem] font-bold uppercase text-white transition hover:bg-[#ff6600]">Explore laminate flooring <ArrowRight size={14} /></Link>
+              <Link href={categoryHref("Laminate Flooring")} className="mt-6 inline-flex w-fit items-center gap-2 rounded bg-[#063f82] px-5 py-3 text-[0.625rem] font-bold uppercase text-white transition hover:bg-[#ff6600]">Explore laminate flooring <ArrowRight size={14} /></Link>
             </div>
           </div>
         </div>
@@ -53,7 +54,7 @@ export default function HomeStorySections() {
           <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#052c5f] via-[#052c5f]/90 to-[#052c5f]/35" />
           <h2 className="text-2xl font-extrabold tracking-[-.03em] sm:text-3xl">Ready to Transform Your Space?</h2>
           <p className="mt-1 text-sm text-white/80">Explore our premium collection or visit our showroom.</p>
-          <div className="mt-5 flex flex-wrap gap-3"><Link href="/products" className="inline-flex items-center gap-2 rounded bg-[#ff6600] px-5 py-3 text-[0.625rem] font-bold uppercase hover:bg-[#e65c00]">Shop now <ArrowRight size={14} /></Link><Link href="/contact" className="rounded border border-white/70 px-5 py-3 text-[0.625rem] font-bold uppercase hover:bg-white hover:text-[#063f82]">Visit showroom</Link></div>
+          <div className="mt-5 flex flex-wrap gap-3"><Link href="/product" className="inline-flex items-center gap-2 rounded bg-[#ff6600] px-5 py-3 text-[0.625rem] font-bold uppercase hover:bg-[#e65c00]">Shop now <ArrowRight size={14} /></Link><Link href="/contact" className="rounded border border-white/70 px-5 py-3 text-[0.625rem] font-bold uppercase hover:bg-white hover:text-[#063f82]">Visit showroom</Link></div>
         </div>
       </section>
     </>

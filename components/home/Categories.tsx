@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { BedDouble, DoorOpen, Grid2X2, Layers3, Leaf, PanelsTopLeft, RectangleHorizontal, Rows3 } from "lucide-react";
+import { categoryHref } from "@/lib/shop-slugs";
 
 const categories = [
-  ["Carpets", "/products?category=Carpets", Grid2X2], ["Laminate Flooring", "/products?category=Laminate%20Flooring", Rows3],
-  ["Parquet", "/products?category=Parquet", PanelsTopLeft], ["SPC Flooring", "/products?category=SPC%20Flooring", Layers3],
-  ["Rugs", "/products?category=Rugs", RectangleHorizontal], ["Doormats", "/products?category=Doormats", DoorOpen],
-  ["Mattresses", "/products?category=Mattresses", BedDouble], ["Artificial Grass", "/products?category=Artificial%20Grass", Leaf],
+  ["Carpets", categoryHref("Carpets"), Grid2X2], ["Laminate Flooring", categoryHref("Laminate Flooring"), Rows3],
+  ["Parquet", categoryHref("Parquet"), PanelsTopLeft], ["SPC Flooring", categoryHref("SPC Flooring"), Layers3],
+  ["Rugs", categoryHref("Rugs"), RectangleHorizontal], ["Doormats", categoryHref("Doormats"), DoorOpen],
+  ["Mattresses", categoryHref("Mattresses"), BedDouble], ["Artificial Grass", categoryHref("Artificial Grass"), Leaf],
 ] as const;
 
 export default function Categories() {

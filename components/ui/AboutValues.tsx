@@ -26,7 +26,7 @@ export default function AboutValues() {
           <ul className="mt-6 space-y-4">
             {benefits.map((benefit) => <li key={benefit} className="flex items-center gap-3 text-sm font-medium text-[#242424]"><CircleCheck size={20} className="shrink-0 fill-[#000000] text-white" />{benefit}</li>)}
           </ul>
-          <Link href="/products" className="mt-8 inline-flex min-h-12 items-center gap-5 rounded bg-[#000000] px-6 text-xs font-semibold text-white shadow-sm transition hover:bg-[#000000]">Explore Products <ArrowRight size={16} /></Link>
+          <Link href="/product" className="mt-8 inline-flex min-h-12 items-center gap-5 rounded bg-[#000000] px-6 text-xs font-semibold text-white shadow-sm transition hover:bg-[#000000]">Explore Products <ArrowRight size={16} /></Link>
         </div>
       </div>
     </section>

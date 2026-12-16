@@ -239,7 +239,7 @@ function EmptyOrders() {
       </p>
 
       <Link
-        href="/products"
+        href="/product"
         className="mt-7 inline-flex min-h-12 items-center gap-4 bg-[#000000] px-6 text-xs font-semibold text-white transition hover:bg-[#000000]"
       >
         Explore Products

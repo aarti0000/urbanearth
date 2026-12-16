@@ -3,9 +3,10 @@ import Link from "next/link";
 import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import FooterNewsletter from "./FooterNewsletter";
 import styles from "./Footer.module.css";
+import { categoryHref } from "@/lib/shop-slugs";
 
 const groups = [
-  { title: "Explore", links: [["Home", "/"], ["Shop all", "/products"], ["Mattresses", "/products?category=Mattresses"], ["Flooring", "/products?category=Laminate%20Flooring"]] },
+  { title: "Explore", links: [["Home", "/"], ["Shop all", "/product"], ["Mattresses", categoryHref("Mattresses")], ["Flooring", categoryHref("Laminate Flooring")]] },
   { title: "Customer care", links: [["My account", "/login"], ["Orders", "/orders"], ["Delivery & returns", "/contact"], ["Installation", "/contact"]] },
   { title: "Company", links: [["About us", "/about"], ["Our showroom", "/contact"], ["Contact", "/contact"]] },
 ];

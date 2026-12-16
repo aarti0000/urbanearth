@@ -18,7 +18,7 @@ export default function CartPage() {
           <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#f7f7f7] text-[#000000]"><ShoppingBag size={28} strokeWidth={1.7} /></span>
           <h1 className="mt-5 text-3xl font-bold text-[#000000]">Your Cart</h1>
           <p className="mt-3 text-[#000000]">Your cart is currently empty.</p>
-          <Link href="/products" className="mt-7 inline-flex items-center gap-2 rounded-md bg-[#000000] px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-[#000000]"><ArrowLeft size={16} /> Continue Shopping</Link>
+          <Link href="/product" className="mt-7 inline-flex items-center gap-2 rounded-md bg-[#000000] px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-[#000000]"><ArrowLeft size={16} /> Continue Shopping</Link>
         </div>
       </main>
     );
@@ -55,7 +55,7 @@ export default function CartPage() {
               </article>
             ))}
             <div className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between md:px-6">
-              <Link href="/products" className="inline-flex h-10 items-center justify-center gap-2 rounded-md border border-[#e5e5e5] px-5 text-xs font-semibold transition hover:border-[#000000] hover:text-[#000000]"><ArrowLeft size={15} /> Continue Shopping</Link>
+              <Link href="/product" className="inline-flex h-10 items-center justify-center gap-2 rounded-md border border-[#e5e5e5] px-5 text-xs font-semibold transition hover:border-[#000000] hover:text-[#000000]"><ArrowLeft size={15} /> Continue Shopping</Link>
               <button onClick={clearCart} className="inline-flex h-10 items-center justify-center gap-2 rounded-md border border-[#e5e5e5] px-5 text-xs font-semibold transition hover:border-neutral-400 hover:text-black"><Trash2 size={15} /> Clear Cart</button>
             </div>
           </section>

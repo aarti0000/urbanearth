@@ -5,10 +5,11 @@ import Link from "next/link";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import products from "@/data/products.json";
+import { productHref, categoryHref } from "@/lib/shop-slugs";
 import styles from "./MattressCarousel.module.css";
 
 const flooring = products.filter((product) => /^\/images\/f\d+\.jpg$/.test(product.image));
-const collectionHref = "/products?category=Laminate%20Flooring";
+const collectionHref = categoryHref("Laminate Flooring");
 
 export default function FlooringCarousel() {
   const track = useRef<HTMLDivElement>(null);
@@ -48,7 +49,7 @@ export default function FlooringCarousel() {
         <button className={styles.previous} type="button" aria-label="Previous flooring" aria-controls="flooring-slides" disabled={edges.start} onClick={() => move(-1)}><ChevronLeft size={25} strokeWidth={1.4} /></button>
         <div ref={track} id="flooring-slides" className={styles.track} tabIndex={0} aria-label="Flooring images; swipe or use arrow buttons to browse">
           {flooring.map((product, index) => (
-            <Link key={product.id} href={`/product/${product.id}`} className={styles.card} aria-label={`View ${product.name}`}>
+            <Link key={product.id} href={productHref(product)} className={styles.card} aria-label={`View ${product.name}`}>
               <div className={styles.image}><Image src={product.image} alt={product.name} fill sizes="(max-width: 600px) 76vw, (max-width: 1000px) 40vw, 23vw" /></div>
               <div className={styles.copy}><span className={styles.number}>URBAN EARTH / {String(index + 1).padStart(2, "0")}</span><h3>{product.name}</h3><span className={styles.explore}>View product <ArrowRight size={14} aria-hidden="true" /></span></div>
             </Link>

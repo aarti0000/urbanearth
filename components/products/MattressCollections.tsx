@@ -1,6 +1,5 @@
 import styles from "./Catalog.module.css";
-
-export const mattressCollections = ["Organic", "Orthopaedic", "Luxury", "Hospitality"] as const;
+import { mattressCollections } from "@/lib/shop-slugs";
 
 export default function MattressCollections({ selected, onSelect }: {
   selected: string;

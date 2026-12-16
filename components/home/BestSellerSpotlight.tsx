@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 
 import products from "@/data/products.json";
+import { productHref } from "@/lib/shop-slugs";
 
 export default function BestSellerSpotlight() {
   const product = products.find((item) => item.id === 21);
@@ -66,7 +67,7 @@ export default function BestSellerSpotlight() {
             </div>
 
             <Link
-              href={`/product/${product.id}`}
+              href={productHref(product)}
               className="group inline-flex min-h-12 items-center justify-center gap-4 bg-[#063f82] px-6 text-[0.625rem] font-bold uppercase tracking-[0.16em] text-white transition hover:bg-[#ff6600]"
             >
               View product <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />

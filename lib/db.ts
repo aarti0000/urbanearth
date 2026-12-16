@@ -1,8 +1,31 @@
-import postgres from "@prisma/orm-postgres/runtime";
-import type { Contract } from "../prisma/contract.d";
-import contractJson from "../prisma/contract.json" with { type: "json" };
+import { PrismaClient } from "@/lib/generated/prisma/client";
+import { PrismaPg } from "@prisma/adapter-pg";
 
-export const db = postgres<Contract>({
-  contractJson,
-  url: process.env.DATABASE_URL,
+const connectionString = process.env.DATABASE_URL;
+
+if (!connectionString) {
+  throw new Error("DATABASE_URL is missing from .env");
+}
+
+const adapter = new PrismaPg({
+  connectionString,
 });
+
+const prismaClientSingleton = () => {
+  return new PrismaClient({
+    adapter,
+  });
+};
+
+const globalForPrisma = globalThis as unknown as {
+  prismaGlobal: PrismaClient | undefined;
+};
+
+const prisma =
+  globalForPrisma.prismaGlobal ?? prismaClientSingleton();
+
+if (process.env.NODE_ENV !== "production") {
+  globalForPrisma.prismaGlobal = prisma;
+}
+
+export default prisma;
