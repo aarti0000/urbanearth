@@ -7,7 +7,7 @@ export default function MattressCollections({ selected, onSelect }: {
 }) {
   return <section className={styles.mattressCollections} aria-labelledby="mattress-collections-heading">
     <div className={styles.mattressIntro}>
-      <div><p className={styles.mattressEyebrow}>The art of restful living</p><h2 id="mattress-collections-heading">Find your kind of comfort.</h2></div>
+      <div><h2 id="mattress-collections-heading">Find your kind of comfort.</h2></div>
       <button type="button" className={styles.allMattresses} aria-pressed={!selected} onClick={() => onSelect("")}>All mattresses <span aria-hidden="true">↗</span></button>
     </div>
     <div className={styles.mattressOptions} role="group" aria-label="Mattress collections">

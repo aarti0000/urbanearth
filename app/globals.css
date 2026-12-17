@@ -1,7 +1,15 @@
 @import "tailwindcss";
 
+@theme inline {
+  --font-serif: var(--ue-heading);
+  --font-sans: var(--ue-body);
+}
+
+:where(h1, h2, h3, h4, h5, h6) { font-family: var(--ue-heading); }
+:where(button, input, textarea, select) { font-family: var(--ue-body); }
+
 html { scroll-behavior: smooth; font-size: 112.5%; }
-body { margin: 0; background: #fff; color: #000; font-family: Arial, Helvetica, sans-serif; }
+body { margin: 0; background: #fff; color: #000; font-family: var(--ue-body); }
 button, a { -webkit-tap-highlight-color: transparent; }
 
 @keyframes marquee {
@@ -29,7 +37,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
   --ue-surface: #f7f7f7;
   --ue-line: #e5e5e5;
   --ue-muted: #555;
-  --ue-heading: Georgia, "Times New Roman", serif;
+  --ue-heading: var(--font-castoro), serif;
+  --ue-body: var(--font-jost), sans-serif;
   --ue-ease: cubic-bezier(.22, 1, .36, 1);
 }
 .interior-theme { background: var(--ue-paper); color: var(--ue-ink); min-height: 55vh; }
@@ -46,7 +55,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .interior-theme p.uppercase { font-size: 0.625rem; font-weight: 500; letter-spacing: .2em; }
 .interior-theme :is(article, aside, section, form, div, a, button, input, textarea, select)[class*="rounded"]:not([class*="rounded-full"]) { border-radius: 3px; }
 .interior-theme :is(input, textarea, select) { accent-color: var(--ue-ink); }
-.interior-theme :is(input, textarea, select):not([type="radio"]):not([type="checkbox"]):not([type="range"]) { font-family: Arial, Helvetica, sans-serif; font-size: 0.875rem; }
+.interior-theme :is(input, textarea, select):not([type="radio"]):not([type="checkbox"]):not([type="range"]) { font-family: var(--ue-body); font-size: 0.875rem; }
 .interior-theme :is(input, textarea, select):focus-visible { outline: 1px solid var(--ue-ink); outline-offset: 3px; box-shadow: none; }
 .interior-theme :is(a, button):focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 .interior-theme button { cursor: pointer; }

@@ -26,11 +26,7 @@ export default function LogoutContent() {
     <main className="min-h-[calc(100vh-110px)] bg-[#f7f7f7] flex items-center justify-center px-5 py-10">
       <div className="w-full max-w-md rounded-2xl bg-white px-8 py-12 text-center md:px-12">
 
-        <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[#000000]">
-          Urban Earth
-        </p>
-
-        <h1 className="mt-5 font-serif text-3xl text-[#000000]">
+        <h1 className="font-serif text-3xl text-[#000000]">
           Sign out?
         </h1>
 

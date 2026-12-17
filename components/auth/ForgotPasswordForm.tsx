@@ -153,22 +153,8 @@ export default function ForgotPasswordForm() {
                 xl:px-20
               "
             >
-              <p
-                className="
-                  text-xs
-                  font-bold
-                  uppercase
-                  tracking-[0.18em]
-                  text-[#000000]
-                  sm:text-sm
-                "
-              >
-                Account Recovery
-              </p>
-
               <h1
                 className="
-                  mt-5
                   max-w-[520px]
                   text-[2.375rem]
                   font-bold

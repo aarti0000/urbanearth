@@ -40,11 +40,7 @@ export default function ResetPasswordForm() {
       >
         <div className="mb-8 text-center">
 
-          <p className="text-sm font-semibold tracking-[0.25em] uppercase text-[#000000]">
-            Urban Earth
-          </p>
-
-          <h1 className="mt-5 text-3xl md:text-4xl font-serif text-[#000000]">
+          <h1 className="text-3xl md:text-4xl font-serif text-[#000000]">
             Set new password
           </h1>
 

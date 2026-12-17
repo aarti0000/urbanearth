@@ -340,21 +340,8 @@ export default function ProfileContent() {
               </div>
 
               <div className="relative z-10">
-                <p
-                  className="
-                    text-xs
-                    font-bold
-                    uppercase
-                    tracking-[0.15em]
-                    text-[#000000]
-                  "
-                >
-                  My Account
-                </p>
-
                 <h1
                   className="
-                    mt-2
                     text-3xl
                     font-bold
                     tracking-[-0.03em]

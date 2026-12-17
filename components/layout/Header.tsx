@@ -10,7 +10,7 @@ import {
   MapPin,
   Menu,
   Search,
-  ShoppingCart,
+  ShoppingBag,
   X,
   Leaf,
   ArrowRight,
@@ -37,88 +37,46 @@ const navigation = [
   { label: "Carpets & Rugs", href: categoryHref("Carpets & Rugs") },
   { label: "Furniture", href: categoryHref("Furniture") },
 ];
-function MattressCollections({ close }: { close: () => void }) {
-  return <>
-    <div className={styles.menuHeading}><span aria-hidden="true" /><h2>Mattresses</h2><p>Considered comfort for deeper rest.<br />Discover your perfect mattress.</p></div>
-    <div className={styles.collectionGrid}>{mattressCollections.map((name) => <Link key={name} href={categoryHref("Mattresses")} onClick={close}>{name}</Link>)}</div>
-    <Link className={styles.menuFooter} href={categoryHref("Mattresses")} onClick={close}>Shop all mattresses <span aria-hidden="true">→</span></Link>
-  </>;
-}
 
-function FlooringCollections({ close }: { close: () => void }) {
-  const options = [
-    {
-      name: "Everclick Laminate",
-      href: categoryHref("Laminate Flooring"),
-    },
-    {
-      name: "Urban AquaSafe",
-      href: categoryHref("Laminate Flooring"),
-    },
-    {
-      name: "Urban SPC",
-      href: categoryHref("SPC Flooring"),
-    },
-  ];
+const menus = {
+  Mattresses: {
+    image: "/images/home-urbban.png",
+    links: mattressCollections.map(name => ({ name, href: categoryHref("Mattresses") })),
+    footer: "Shop all mattresses",
+    href: categoryHref("Mattresses"),
+  },
+  Flooring: {
+    image: "/images/why-laminate-flooring.jpg",
+    links: [
+      { name: "Everclick Laminate", href: categoryHref("Laminate Flooring") },
+      { name: "Urban AquaSafe", href: categoryHref("Laminate Flooring") },
+      { name: "Urban SPC", href: categoryHref("SPC Flooring") },
+      { name: "Artificial Grass", href: categoryHref("Artificial Grass") },
+    ],
+    footer: "Shop all products",
+    href: "/product",
+  },
+};
 
+function CollectionMenu({ title, close }: { title: keyof typeof menus; close: () => void }) {
+  const menu = menus[title];
   return (
     <>
       <div className={styles.menuHeading}>
-        <span aria-hidden="true" />
-        <h2>Flooring</h2>
-        <p>
-          Beautiful foundations for everyday living.
-          <br />
-          Explore our flooring collections.
-        </p>
+        <Image src={menu.image} alt="" fill sizes="400px" unoptimized={title === "Mattresses"} />
+        <h2>{title}</h2>
       </div>
-
       <div className={styles.collectionGrid}>
-        {options.map(({ name, href }) => (
+        {menu.links.map(({ name, href }) => (
           <Link key={name} href={href} onClick={close}>
             {name}
+            {name === "Artificial Grass" && <Leaf size={15} aria-hidden="true" />}
+            <ArrowRight size={16} strokeWidth={1.4} aria-hidden="true" />
           </Link>
         ))}
       </div>
-
-      {/* Highlighted Artificial Grass item */}
-      <Link
-        href={categoryHref("Artificial Grass")}
-        onClick={close}
-        className="group mx-[10px] my-2 flex items-center gap-3
-          border border-[#dce3d6] border-l-[3px] border-l-[#55734f]
-          bg-[#f1f3ed] p-3 transition-colors duration-300
-          hover:bg-[#e7ecdf]"
-      >
-        <div className="flex h-[48px] w-[58px] shrink-0
-          items-center justify-center bg-[#dce5d5]">
-          <Leaf size={25} strokeWidth={1.5} className="text-[#385b34]" />
-        </div>
-
-        <div className="min-w-0 flex-1">
-          <span className="block text-[12px] font-bold tracking-wide
-            text-[#263c25]">
-            Artificial Grass
-          </span>
-          <span className="mt-1 block text-[10px] leading-4 text-[#666b61]">
-            Green. Natural. All year round.
-          </span>
-        </div>
-
-        <ArrowRight
-          size={17}
-          className="shrink-0 text-[#385b34]
-            transition-transform duration-300
-            group-hover:translate-x-1"
-        />
-      </Link>
-
-      <Link
-        className={styles.menuFooter}
-        href="/product"
-        onClick={close}
-      >
-        Shop all products <span aria-hidden="true">→</span>
+      <Link className={styles.menuFooter} href={menu.href} onClick={close}>
+        {menu.footer} <ArrowRight size={18} strokeWidth={1.5} aria-hidden="true" />
       </Link>
     </>
   );
@@ -126,6 +84,15 @@ function FlooringCollections({ close }: { close: () => void }) {
 
 export default function Header() {
   const pathname = usePathname();
+
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 12);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
 
   const { cart } = useCart();
 
@@ -191,6 +158,12 @@ export default function Header() {
    */
   useEffect(() => {
     const handleEscape = (event: KeyboardEvent) => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        setMenuOpen(false);
+        setOpenDropdown(null);
+        setSearchOpen(true);
+      }
       if (event.key === "Escape") {
         closePanels();
       }
@@ -206,101 +179,18 @@ export default function Header() {
   const isNavigationActive = (href: string) => href === "/" ? pathname === "/" : pathname === href;
 
   return (
-     <>
-      {/* =====================================================
-          TOP INFORMATION BAR
-      ====================================================== */}
 
-      <div className={styles.announcement} aria-label="Urban Earth services">
-        <div className={styles.announcementTrack}>
-          {[0, 1].map((copy) => <div key={copy} className={styles.announcementGroup} aria-hidden={copy === 1 ? true : undefined}>
-            {["Premium flooring & home essentials", "Expert installation", "Visit our showroom", "Delivery across Nepal"].map((text) => <span key={text}><i aria-hidden="true" />{text}</span>)}
-          </div>)}
-        </div>
-      </div>
-      <header className={styles.header}>
-        <div
-          className="
-            mx-auto
-            flex
-            h-[62px]
-            max-w-[1440px]
-            items-center
-            justify-between
-            gap-2
-            px-3
-
-            sm:h-[70px]
-            sm:px-5
-
-            md:h-[74px]
-            md:px-6
-
-            lg:h-[82px]
-            lg:px-8
-
-            xl:px-10
-          "
-        >
-          {/* =================================================
-              LOGO
-          ================================================== */}
-
-          <Link
-            href="/"
-            onClick={closePanels}
-            className="relative flex min-w-0 shrink items-center"
-            aria-label="Urban Earth home"
-          >
-            <div
-              className="
-                relative
-                h-[34px]
-                w-[110px]
-
-                min-[360px]:w-[120px]
-
-                sm:h-[42px]
-                sm:w-[165px]
-
-                md:h-[46px]
-                md:w-[190px]
-
-                lg:h-[56px]
-                lg:w-[220px]
-
-                xl:h-[58px]
-                xl:w-[250px]
-              "
-            >
-             
-<Image
-  src="/images/logo.png"
-  alt="Urban Earth"
-  fill
-  sizes="(max-width: 639px) 165px, (max-width: 1023px) 190px, (max-width: 1279px) 220px, 250px"
-  className="object-contain object-left"
-/>
-
-            </div>
-          </Link>
-
-          {/* =================================================
-              DESKTOP NAVIGATION
-          ================================================== */}
-
-          <nav
-            aria-label="Primary navigation"
-            className="
-              hidden
-              items-center
-              gap-5
-
-              xl:flex
-              xl:gap-9
-              2xl:gap-10
-            "
-          >
+    <header className={styles.header} data-home={pathname === "/"}
+      data-clear={pathname === "/" && !scrolled && !menuOpen && !searchOpen}>
+      <div className={styles.bar}>
+        <button className={styles.menuToggle} onClick={toggleMenu} aria-expanded={menuOpen}
+          aria-label={menuOpen ? "Close menu" : "Open menu"}>
+          {menuOpen ? <X /> : <Menu />}
+        </button>
+        <Link href="/" onClick={closePanels} className={styles.brand} aria-label="Urban Earth home">
+          <Image src="/images/logo.png" alt="Urban Earth" fill sizes="(max-width: 639px) 120px, 160px" className="object-contain" />
+        </Link>
+        <nav aria-label="Primary navigation" className={styles.links}>
             {navigation.map((item) => (item.label === "Mattresses" || item.label === "Flooring") ? (
               <div key={item.label} className={styles.mattressMenu}
                 onMouseEnter={() => setOpenDropdown(item.label)} onMouseLeave={() => setOpenDropdown(null)}
@@ -309,195 +199,27 @@ export default function Header() {
                   {item.label} <ChevronDown size={12} aria-hidden="true" />
                 </button>
                 {openDropdown === item.label && <div id={`${item.label.toLowerCase()}-menu`} className={styles.megaMenu}>
-                  {item.label === "Mattresses" ? <MattressCollections close={closePanels} /> : <FlooringCollections close={closePanels} />}
+                  <CollectionMenu title={item.label} close={closePanels} />
                 </div>}
               </div>
             ) : <Link key={item.label} href={item.href} onClick={closePanels} className="relative flex items-center" aria-current={isNavigationActive(item.href) ? "page" : undefined}>{item.label}</Link>)}
-          </nav>
 
-          {/* =================================================
-              HEADER ACTIONS
-          ================================================== */}
-
-          <div
-            className="
-              flex
-              shrink-0
-              items-center
-              gap-0
-
-              min-[360px]:gap-0.5
-
-              sm:gap-1
-              md:gap-2
-            "
-          >
-            {/* Search */}
-            <button
-              type="button"
-              onClick={toggleSearch}
-              aria-label={
-                searchOpen ? "Close search" : "Search products"
-              }
-              aria-expanded={searchOpen}
-              className="
-                flex
-                h-9
-                w-9
-                items-center
-                justify-center
-                rounded-full
-                text-[#000000]
-                transition-colors
-
-                hover:bg-[#f7f7f7]
-
-                sm:h-10
-                sm:w-10
-
-                md:h-11
-                md:w-11
-              "
-            >
-              {searchOpen ? (
-                <X
-                  className="h-5 w-5 md:h-[22px] md:w-[22px]"
-                  strokeWidth={1.8}
-                />
-              ) : (
-                <Search
-                  className="h-5 w-5 md:h-[22px] md:w-[22px]"
-                  strokeWidth={1.8}
-                />
-              )}
-            </button>
-
-            <AccountMenu onNavigate={closePanels} />
-
-            {/* Cart */}
-            <Link
-              href="/cart"
-              aria-label={`Shopping cart with ${cartCount} items`}
-              className="
-                relative
-                flex
-                h-9
-                w-9
-                items-center
-                justify-center
-                rounded-full
-                text-[#000000]
-                transition-colors
-
-                hover:bg-[#f7f7f7]
-
-                sm:h-10
-                sm:w-10
-
-                md:h-11
-                md:w-11
-              "
-            >
-              <ShoppingCart
-                className="
-                  h-[21px]
-                  w-[21px]
-
-                  sm:h-[22px]
-                  sm:w-[22px]
-
-                  md:h-[23px]
-                  md:w-[23px]
-                "
-                strokeWidth={1.8}
-              />
-
-              {cartCount > 0 && (
-                <span
-                  className="
-                    absolute
-                    right-0
-                    top-0
-                    flex
-                    h-[16px]
-                    min-w-[16px]
-                    items-center
-                    justify-center
-                    rounded-full
-                    bg-[#000000]
-                    px-1
-                    text-[0.5625rem]
-                    font-bold
-                    text-white
-
-                    sm:h-[18px]
-                    sm:min-w-[18px]
-                    sm:text-[0.625rem]
-                  "
-                >
-                  {cartCount > 99 ? "99+" : cartCount}
-                </span>
-              )}
-            </Link>
-
-            <Link href="/contact" className={styles.contactButton}>Contact us <span aria-hidden="true">→</span></Link>
-
-            {/* Mobile Menu */}
-            <button
-              type="button"
-              onClick={toggleMenu}
-              aria-label={
-                menuOpen ? "Close menu" : "Open menu"
-              }
-              aria-expanded={menuOpen}
-              className="
-                flex
-                h-9
-                w-9
-                items-center
-                justify-center
-                rounded-full
-                text-[#000000]
-                transition-colors
-
-                hover:bg-[#f7f7f7]
-
-                sm:h-10
-                sm:w-10
-
-                md:h-11
-                md:w-11
-
-                xl:hidden
-              "
-            >
-              {menuOpen ? (
-                <X
-                  className="
-                    h-[21px]
-                    w-[21px]
-
-                    sm:h-[23px]
-                    sm:w-[23px]
-                  "
-                  strokeWidth={1.8}
-                />
-              ) : (
-                <Menu
-                  className="
-                    h-[21px]
-                    w-[21px]
-
-                    sm:h-[23px]
-                    sm:w-[23px]
-                  "
-                  strokeWidth={1.8}
-                />
-              )}
-            </button>
-          </div>
+          <Link href="/contact" onClick={closePanels}>Contact Us</Link>
+        </nav>
+        <div className={styles.actions}>
+          <button className={styles.searchToggle} onClick={toggleSearch}
+            aria-label={searchOpen ? "Close search" : "Search products"}
+            aria-expanded={searchOpen} aria-keyshortcuts="Control+K Meta+K">
+            {searchOpen ? <X /> : <Search />}
+            <span>Search products</span>
+          </button>
+          <AccountMenu onNavigate={closePanels} />
+          <Link href="/cart" onClick={closePanels} aria-label={"Shopping cart with " + cartCount + " items"}>
+            <ShoppingBag />
+            {cartCount > 0 && <span className={styles.count}>{cartCount > 99 ? "99+" : cartCount}</span>}
+          </Link>
         </div>
-      
+      </div>
 
       {/* =====================================================
           SEARCH PANEL
@@ -758,7 +480,7 @@ export default function Header() {
             bg-white
             shadow-xl
 
-            xl:hidden
+            min-[1200px]:hidden
           "
         >
           <nav
@@ -778,7 +500,7 @@ export default function Header() {
             {navigation.map((item) => <div key={item.label} className="border-b border-black/10">
               {(item.label === "Mattresses" || item.label === "Flooring") ? <>
                 <button type="button" className={styles.mobileMattressTrigger} aria-expanded={openDropdown === item.label} aria-controls={`mobile-${item.label.toLowerCase()}-menu`} onClick={() => setOpenDropdown(openDropdown === item.label ? null : item.label)}>{item.label} <ChevronDown size={16} /></button>
-                {openDropdown === item.label && <div id={`mobile-${item.label.toLowerCase()}-menu`} className={styles.mobileCollections}>{item.label === "Mattresses" ? <MattressCollections close={closePanels} /> : <FlooringCollections close={closePanels} />}</div>}
+                {openDropdown === item.label && <div id={`mobile-${item.label.toLowerCase()}-menu`} className={styles.mobileCollections}><CollectionMenu title={item.label} close={closePanels} /></div>}
               </> : <Link href={item.href} onClick={closePanels} className="block py-4 text-sm font-semibold text-black">{item.label}</Link>}
             </div>)}
             {/* Mobile Help Card */}
@@ -851,6 +573,5 @@ export default function Header() {
         </div>
       )}
     </header>
-     </>
   );
 }

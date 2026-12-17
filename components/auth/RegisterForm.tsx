@@ -301,26 +301,10 @@ setTimeout(() => {
                 xl:px-20
               "
             >
-              {/* Small title */}
-
-              <p
-                className="
-                  text-xs
-                  font-bold
-                  uppercase
-                  tracking-[0.18em]
-                  text-[#000000]
-                  sm:text-sm
-                "
-              >
-                Create Your Account
-              </p>
-
               {/* Main heading */}
 
               <h1
                 className="
-                  mt-5
                   max-w-[520px]
                   text-[2.375rem]
                   font-bold

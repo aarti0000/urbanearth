@@ -29,11 +29,7 @@ export default function OrdersPage() {
       <section className="px-6 pb-10 pt-14 sm:px-10 lg:px-16 lg:pb-12 lg:pt-20">
         <div className="mx-auto max-w-[1180px] text-center">
 
-          <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[#000000]">
-            Your account
-          </p>
-
-          <h1 className="mt-4 text-4xl font-semibold tracking-[-0.03em] text-[#171717] sm:text-5xl">
+          <h1 className="text-4xl font-semibold tracking-[-0.03em] text-[#171717] sm:text-5xl">
             My Orders
           </h1>
 

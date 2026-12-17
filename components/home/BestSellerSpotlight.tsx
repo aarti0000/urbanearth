@@ -38,10 +38,7 @@ export default function BestSellerSpotlight() {
             01 / BEST SELLER
           </span>
 
-          <p className="flex items-center gap-3 text-[0.625rem] font-semibold uppercase tracking-[0.26em] text-[#c6531e] before:h-px before:w-8 before:bg-[#ff6600] sm:text-[0.6875rem]">
-            Customer favourite
-          </p>
-          <h2 className="mt-5 max-w-md text-3xl font-medium tracking-[-0.045em] sm:text-4xl lg:text-[2.875rem] lg:leading-[1.06]">
+          <h2 className="max-w-md text-3xl font-medium tracking-[-0.045em] sm:text-4xl lg:text-[2.875rem] lg:leading-[1.06]">
             {product.name}
           </h2>
 

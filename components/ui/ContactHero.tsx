@@ -14,8 +14,7 @@ export default function ContactHero() {
       <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(0,0,0,.58)_0%,rgba(0,0,0,.42)_45%,rgba(0,0,0,.12)_100%)]" />
       <div className="relative mx-auto flex min-h-[620px] max-w-[1440px] items-center px-6 py-16 sm:px-10 lg:px-16">
         <div className="w-full max-w-[620px]">
-          <p className="text-xs font-semibold uppercase tracking-[0.08em] text-white">Contact us</p>
-          <h1 className="mt-5 text-[2.625rem] font-semibold leading-[1.12] tracking-[-0.035em] text-white sm:text-[3.375rem]">We&apos;re Here to Help<br />You Build <span className="text-white">Better Spaces</span></h1>
+          <h1 className="text-[2.625rem] font-semibold leading-[1.12] tracking-[-0.035em] text-white sm:text-[3.375rem]">We&apos;re Here to Help<br />You Build <span className="text-white">Better Spaces</span></h1>
           <p className="mt-6 max-w-[520px] text-[0.9375rem] leading-7 text-white">Have a question, need expert advice, or want a quote for your project? Our team is ready to assist you.</p>
           <div className="mt-9 grid max-w-[570px] grid-cols-3 gap-3">
             {promises.map(({ icon: Icon, title, text }) => (

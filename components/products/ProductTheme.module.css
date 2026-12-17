@@ -1,10 +1,8 @@
-﻿.hero { position: relative; isolation: isolate; overflow: hidden; background: #000; color: #fff; }
+.hero { position: relative; isolation: isolate; overflow: hidden; background: #000; color: #fff; }
 .heroImage { object-fit: cover; object-position: center; z-index: -2; }
 .hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.8), rgba(0,0,0,.46) 55%, rgba(0,0,0,.18)); z-index: -1; }
 .heroInner { width: min(1320px, 89%); margin: auto; padding-block: 75px 42px; }
-.hero .eyebrow { display: flex; align-items: center; gap: 20px; font-size: 0.625rem; letter-spacing: .24em; text-transform: uppercase; font-weight: 400; margin-bottom: 24px; }
-.eyebrow span { height: 1px; width: 36px; background: #fff; }
-.hero.hero h1 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(2.5rem, 4.6vw, 4.375rem); line-height: 1.04; font-weight: 400; letter-spacing: -.035em; color: #fff; }
+.hero.hero h1 { font-family: var(--ue-heading); font-size: clamp(2.5rem, 4.6vw, 4.375rem); line-height: 1.04; font-weight: 400; letter-spacing: -.035em; color: #fff; }
 .heroDescription { margin-top: 24px; font-size: 0.875rem; line-height: 1.8; }
 .heroButton { display: inline-flex; gap: 24px; align-items: center; background: #fff; color: #000; border: 1px solid #fff; padding: 16px 23px; margin-top: 28px; font-size: 0.6875rem; font-weight: 500; text-transform: uppercase; letter-spacing: .07em; }
 .heroButton:hover { background: #000; color: #fff; }
@@ -16,12 +14,12 @@
 .catalog { color: #000; background: #fff; scroll-margin-top: 75px; }
 .collectionIntro { background: #fff; border-bottom: 1px solid #e5e5e5; }
 .collectionIntro > div { width: min(1320px, 89%); padding: 44px 0 32px; }
-.catalog.catalog .collectionIntro h2 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(2rem, 3.3vw, 3rem); line-height: 1.08; font-weight: 400; letter-spacing: -.035em; margin-top: 22px; }
+.catalog.catalog .collectionIntro h2 { font-family: var(--ue-heading); font-size: clamp(2rem, 3.3vw, 3rem); line-height: 1.08; font-weight: 400; letter-spacing: -.035em; margin-top: 22px; }
 .catalog.catalog .collectionIntro p { font-size: 0.875rem; line-height: 1.7; margin-top: 15px; }
 .catalogBody { width: min(1320px, 89%); margin-inline: auto; padding-block: 40px 75px; }
 .catalogLayout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 45px; align-items: start; }
 .filters { border-right: 1px solid #e5e5e5; background: #fff; padding: 0 25px 0 0; }
-.catalog.catalog .filters h2 { font-family: Arial, Helvetica, sans-serif; font-size: 0.6875rem; line-height: 1.5; font-weight: 600; text-transform: uppercase; letter-spacing: .15em; padding-bottom: 18px; }
+.catalog.catalog .filters h2 { font-family: var(--ue-heading); font-size: 0.6875rem; line-height: 1.5; font-weight: 600; text-transform: uppercase; letter-spacing: .15em; padding-bottom: 18px; }
 .catalog.catalog .filters h3 { font-size: 0.625rem; font-weight: 500; letter-spacing: .13em; margin-block: 6px 18px; }
 .catalog.catalog .filters label { font-size: 0.75rem; line-height: 1.7; }
 .filters label input { width: 14px; height: 14px; accent-color: #000; }
@@ -35,7 +33,7 @@
 .toolbar button[aria-pressed="true"] { color: #fff; background: #000; border-color: #000; }
 .catalog.catalog .card { border: 0; border-radius: 0; background: #fff; overflow: hidden; box-shadow: none; }
 .catalog .card > div:first-child { border-radius: 2px; }
-.catalog.catalog .card h2 { font-family: Arial, Helvetica, sans-serif; font-size: 1rem; line-height: 1.45; font-weight: 400; letter-spacing: -.015em; text-wrap: initial; overflow-wrap: normal; margin-top: 8px; }
+.catalog.catalog .card h2 { font-family: var(--ue-heading); font-size: 1rem; line-height: 1.45; font-weight: 400; letter-spacing: -.015em; text-wrap: initial; overflow-wrap: normal; margin-top: 8px; }
 .catalog.catalog .card p.uppercase { font-size: 0.5625rem; line-height: 1.5; font-weight: 400; letter-spacing: .14em; }
 .catalog.catalog .price { margin-top: 14px; font-size: 0.875rem; font-weight: 500; letter-spacing: 0; }
 .catalog .card button { border-radius: 0; height: 34px; width: 34px; }
@@ -45,17 +43,17 @@
 .detail { padding: 35px 5.5% 60px; background: #fff; color: #000; }
 .detailLayout { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 42px; margin-top: 35px; align-items: start; }
 .detailCopy { min-width: 0; padding-top: 3px; }
-.detail.detail h1 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(2.125rem, 3.4vw, 3.125rem); font-weight: 400; line-height: 1.09; letter-spacing: -.035em; }
+.detail.detail h1 { font-family: var(--ue-heading); font-size: clamp(2.125rem, 3.4vw, 3.125rem); font-weight: 400; line-height: 1.09; letter-spacing: -.035em; }
 .detailCopy > span { border-radius: 0; background: #000; color: #fff; font-size: 0.5625rem; font-weight: 400; letter-spacing: .12em; text-transform: uppercase; padding: 6px 10px; }
 .detailCopy > p { font-size: 0.8125rem; line-height: 1.8; }
-.detailCopy > div > strong, .purchasePanel > div > strong { font-family: Arial, Helvetica, sans-serif; font-size: 1.625rem; font-weight: 400; letter-spacing: -.025em; }
+.detailCopy > div > strong, .purchasePanel > div > strong { font-family: var(--ue-body); font-size: 1.625rem; font-weight: 400; letter-spacing: -.025em; }
 .detailCopy dt { font-weight: 500; }
 .purchasePanel { grid-column: 2; padding: 28px; border: 1px solid #e5e5e5; background: #fff; margin-top: -15px; }
 .purchasePanel button { border-radius: 0; font-size: 0.6875rem; font-weight: 500; letter-spacing: .06em; }
 .purchasePanel > button { text-transform: uppercase; }
 .purchasePanel p { line-height: 1.7; }
-.detail.detail h2 { font-family: Georgia, "Times New Roman", serif; font-size: 2rem; font-weight: 400; letter-spacing: -.035em; }
-.detail h3 { font-family: Arial, Helvetica, sans-serif; font-weight: 400; }
+.detail.detail h2 { font-family: var(--ue-heading); font-size: 2rem; font-weight: 400; letter-spacing: -.035em; }
+.detail h3 { font-family: var(--ue-heading); font-weight: 400; }
 .hero a:focus-visible, .catalog a:focus-visible, .catalog button:focus-visible, .detail a:focus-visible, .detail button:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 @media (min-width: 1500px) { .detailLayout { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) 300px; gap: 28px; } .purchasePanel { grid-column: auto; margin-top: 0; position: sticky; top: 90px; padding: 22px; } .detail.detail h1 { font-size: 2.5rem; } }
 @media (max-width: 1023px) { .catalogLayout { grid-template-columns: 1fr; gap: 25px; } .filters { border: 1px solid #e5e5e5; padding: 20px; } .detailLayout { gap: 28px; } }
