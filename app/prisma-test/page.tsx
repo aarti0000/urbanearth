@@ -1,8 +1,11 @@
-import prisma from "@/lib/db";
-
 export const dynamic = "force-dynamic";
 
 export default async function PrismaTestPage() {
+  if (!process.env.DATABASE_URL) {
+    return <main className="p-8">Database connection is not configured.</main>;
+  }
+
+  const { default: prisma } = await import("@/lib/db");
   const [productCount, userCount] = await Promise.all([
     prisma.product.count(),
     prisma.user.count(),

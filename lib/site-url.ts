@@ -10,6 +10,10 @@ export function getSiteUrl(): URL {
     return new URL(`${url.origin}/`);
   }
 
+  if (process.env.VERCEL_PROJECT_PRODUCTION_URL) {
+    return new URL(`https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}/`);
+  }
+
   if (process.env.NODE_ENV === "production") {
     throw new Error(
       "Set NEXT_PUBLIC_SITE_URL to the production site origin (for example, https://www.example.com)."
